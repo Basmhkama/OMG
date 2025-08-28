@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เว็บไซต์ส่วนตัวของฉัน | บัสมะห กามา</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #211940;
+            color: white;
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background-color: #211940;
+            padding: 15px 0;
+            border-bottom: 3px solid #ADD8E6;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-menu li {
+            margin: 0 20px;
+        }
+
+        .nav-menu a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+            padding: 10px 15px;
+            border-radius: 5px;
+        }
+
+        .nav-menu a:hover {
+            color: #fff;
+            background-color: #ADD8E6;
+        }
+
+        /* Content */
+        .content {
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 40px 20px;
+        }
+
+        .hero-section {
+            text-align: center;
+            margin-bottom: 50px;
+            background-color: #2a1f4f;
+            padding: 60px 40px;
+            border-radius: 15px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            background-color: #ADD8E6;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 60px;
+        }
+
+        .hero-section h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .hero-section .subtitle {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .hero-section p {
+            font-size: 16px;
+            color: #ccc;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Sections */
+        .section {
+            background-color: #2a1f4f;
+            margin: 30px 0;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        .section h2 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #fff;
+            border-bottom: 2px solid #ADD8E6;
+            padding-bottom: 10px;
+        }
+
+        .section p {
+            font-size: 16px;
+            color: #ccc;
+            margin-bottom: 15px;
+        }
+
+        /* Education Section */
+        .education-item {
+            background-color: #211940;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 4px solid #d3fdf4;
+        }
+
+        .education-item h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        /* Hobbies Section */
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .hobby-card {
+            background-color: #211940;
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .hobby-card .game-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hobby-card h3 {
+            color: #fff;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .hobby-card p {
+            font-size: 14px;
+            color: #ccc;
+        }
+
+        /* Places Section */
+        .places-list {
+            margin-top: 20px;
+        }
+
+        .place-item {
+            background-color: #211940;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+        }
+
+        .place-item h3 {
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        .place-item p {
+            color: #ccc;
+            font-size: 15px;
+        }
+
+        /* Contact Section */
+        .contact-info {
+            background-color: #211940;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .contact-info h3 {
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .contact-item {
+            color: #ccc;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                padding: 10px;
+            }
+
+            .nav-menu {
+                margin-top: 10px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-menu li {
+                margin: 5px 10px;
+            }
+
+            .content {
+                margin-top: 120px;
+                padding: 20px;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .hero-section {
+                padding: 40px 20px;
+            }
+
+            .hero-section h1 {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">บัสมะห กามา</div>
+            <ul class="nav-menu">
+                <li><a href="#home">หน้าแรก</a></li>
+                <li><a href="#about">เกี่ยวกับฉัน</a></li>
+                <li><a href="#education">การศึกษา</a></li>
+                <li><a href="#hobbies">งานอดิเรก</a></li>
+                <li><a href="#places">สถานที่สำคัญ</a></li>
+                <li><a href="#contact">ติดต่อ</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="content">
+        <!-- Hero Section -->
+        <section id="home" class="hero-section">
+           
+            <h1>บัสมะห กามา</h1>
+            <p class="subtitle">นักออกแบบและพัฒนาเว็บไซต์</p>
+            <p>ยินดีต้อนรับสู่เว็บไซต์ส่วนตัวของฉัน! ฉันเป็นคนที่มีความหลงใหลในเทคโนโลยีและการออกแบบ ชอบเปลี่ยนไอเดียให้กลายเป็นความจริงทางดิจิทัล</p>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <h2>เกี่ยวกับฉัน</h2>
+            <p>ฉันเป็นผู้หญิง ชื่อของฉันคือ บาสมา ศาสนาของฉันคือศาสนาอิสลาม ภาษาแม่ของฉันคือภาษาอาหรับ ฉันเกิดที่ราชอาณาจักรซาอุดีอาระเบีย และสัญชาติของฉันคือไทย</p>
+            <p></p>
+            <p></p>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="section">
+            <h2>การศึกษา</h2>
+            <div class="education-item">
+                <h3>การศึกษาระยะแรก</h3>
+                <p>ฉันเริ่มต้นการศึกษาในประเทศซาอุดีอาระเบีย ซึ่งทำให้ฉันเชี่ยวชาญทั้งภาษาอาหรับและภาษาอังกฤษ ประสบการณ์นี้ทำให้ฉันมีมุมมองที่หลากหลายและเปิดกว้าง</p>
+            </div>
+            <div class="education-item">
+                <h3>วิทยาลัยเทคโนโลยีอินทราชัย</h3>
+                <p>ตอนนี้ฉันกำลังศึกษาอยู่ที่วิทยาลัยเทคโนโลยีอินทราชัยมาเป็นเวลา 2 ปี และกำลังวางแผนที่จะเรียนต่อปีที่สาม ที่นี่ฉันได้เรียนรู้เกี่ยวกับเทคโนโลยีสมัยใหม่</p>
+            </div>
+            <div class="education-item">
+                <h3>ทักษะพิเศษ</h3>
+                <p>ฉันยังได้เรียนรู้ด้าน UX/UI (User Experience/User Interface) และการพัฒนาส่วนหน้าของเว็บไซต์ (Front-end development) ซึ่งช่วยเสริมสร้างความสามารถในการออกแบบที่ดึงดูดและใช้งานง่าย</p>
+            </div>
+        </section>
+
+        <!-- Hobbies Section -->
+        <section id="hobbies" class="section">
+            <h2>งานอดิเรก</h2>
+            <p>ฉันชอบใช้เวลาว่างไปกับการเล่นเกมอิเล็กทรอนิกส์มากๆ สำหรับฉันแล้ว เกมไม่ใช่แค่ความบันเทิง แต่ยังเป็นวิธีที่จะผ่อนคลาย พัฒนาทักษะการคิดเชิงกลยุทธ์ และทำงานร่วมกับผู้อื่นในโลกเสมือนจริง</p>
+            
+            <div class="hobbies-grid">
+                <div class="hobby-card">
+                    <span class="game-icon">🧱</span>
+                    <h3>Minecraft</h3>
+                    <p>ฉันชอบสร้างสรรค์โลกในเกม Minecraft ตั้งแต่ปราสาทสูงตระหง่านไปจนถึงเมืองที่ซับซ้อน เกมนี้ให้อิสระในการแสดงออกถึงไอเดียการออกแบบของฉัน และท้าทายความสามารถในการวางแผนและสร้างสรรค์</p>
+                </div>
+                
+                <div class="hobby-card">
+                    <span class="game-icon">🧟</span>
+                    <h3>The Walking Dead</h3>
+                    <p>ฉันเป็นแฟนตัวยงของเกมที่เน้นเนื้อเรื่องและตัวเลือกที่ยากลำบาก เกม "The Walking Dead" ของ Telltale Games คือเกมโปรดของฉัน ฉันสนุกกับการดำดิ่งไปในเรื่องราวที่น่าตื่นเต้นและตัวละครที่ซับซ้อน</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bangkok Places Section -->
+        <section id="places" class="section">
+            <h2>สถานที่สำคัญในกรุงเทพฯ</h2>
+            <p>กรุงเทพฯ เป็นเมืองที่มีชีวิตชีวาซึ่งผสมผสานประเพณีโบราณเข้ากับความทันสมัยได้อย่างลงตัว นี่คือสถานที่น่าสนใจที่ควรค่าแก่การสำรวจ:</p>
+            
+            <div class="places-list">
+                <div class="place-item">
+                    <h3>🏢 มหานคร สกายวอล์ค</h3>
+                    <p>ตึกมหานครเป็นหนึ่งในสถาปัตยกรรมที่โดดเด่นที่สุดในกรุงเทพฯ "สกายวอล์ค" บนชั้น 78 มอบทัศนียภาพอันงดงามของเมืองแบบพาโนรามาผ่านพื้นกระจกที่ทำให้คุณรู้สึกเหมือนกำลังเดินอยู่กลางอากาศ</p>
+                </div>
+                
+                <div class="place-item">
+                    <h3>🌳 สวนลุมพินี</h3>
+                    <p>สวนลุมพินีเป็นที่รู้จักกันในนาม "ปอดสีเขียวของกรุงเทพฯ" เป็นโอเอซิสอันเงียบสงบใจกลางเมืองที่วุ่นวาย ที่นี่คุณสามารถเดินเล่น วิ่งจ็อกกิ้ง เช่าเรือถีบในทะเลสาบได้</p>
+                </div>
+                
+                <div class="place-item">
+                    <h3>🚢 แม่น้ำเจ้าพระยา</h3>
+                    <p>แม่น้ำเจ้าพระยาเปรียบเสมือนเส้นเลือดใหญ่ของกรุงเทพฯ ที่ไหลผ่านใจกลางเมืองและนำเสนอภาพชีวิตแบบท้องถิ่นที่ไม่เหมือนใคร คุณสามารถนั่งเรือโดยสารสาธารณะและเพลิดเพลินกับทัศนียภาพ</p>
+                </div>
+                
+                <div class="place-item">
+                    <h3>🛍️ ไอคอนสยาม</h3>
+                    <p>ไอคอนสยามไม่ได้เป็นเพียงแค่ห้างสรรพสินค้า แต่เป็นแหล่งรวมความบันเทิงครบวงจรที่ตั้งอยู่ริมแม่น้ำเจ้าพระยา ที่นี่รวบรวมร้านค้าแบรนด์หรู ร้านอาหารนานาชาติ และการแสดงน้ำพุที่น่าตื่นตาตื่นใจ</p>
+                </div>
+                
+                <div class="place-item">
+                    <h3>🏮 เยาวราช (ไชน่าทาวน์)</h3>
+                    <p>ไชน่าทาวน์ในกรุงเทพฯ หรือที่รู้จักกันในชื่อเยาวราช เป็นย่านที่คึกคักและมีสีสันซึ่งมีชื่อเสียงในเรื่องอาหารริมทางแสนอร่อย ร้านค้าแบบดั้งเดิม และบรรยากาศที่เป็นเอกลักษณ์</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <h2>ติดต่อฉัน</h2>
+            <div class="contact-info">
+                <h3>ข้อมูลการติดต่อ</h3>
+                <div class="contact-item">📞 เบอร์โทร: +66 97 971 7147</div>
+                <div class="contact-item">✉️ อีเมล: basmah.kama@intrachai.ac.th</div>
+                <div class="contact-item">🌐 เว็บไซต์: www.yourwebsite.com</div>
+                <div class="contact-item">📍 ที่อยู่: กรุงเทพมหานคร ประเทศไทย</div>
+            </div>
+        </section>
+    </div>
+</body>
+</html>
